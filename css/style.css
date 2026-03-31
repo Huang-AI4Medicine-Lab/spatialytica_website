@@ -874,6 +874,9 @@ section {
 /* --- Paper Section --- */
 .paper-section {
   background: var(--color-bg-alt);
+  min-height: calc(100vh - var(--nav-height));
+  display: flex;
+  align-items: center;
 }
 
 .paper-card {
