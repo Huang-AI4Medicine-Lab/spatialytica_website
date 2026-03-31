@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>spatiAlytica - AI Co-Scientist for Spatial Biology</title>
+  <meta name="description" content="A multi-agent LLM framework for interactive spatial transcriptomics and proteomics analysis. Integrated with Napari, benchmarked on 420 QA pairs across 11 datasets.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="spatiAlytica - AI Co-Scientist for Spatial Biology">
+  <meta property="og:description" content="Multi-agent LLM framework for interactive spatial transcriptomics and proteomics analysis.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/figure_1.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">spati<span class="highlight">Al</span>ytica</a>
+      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links">
+        <li><a href="#architecture">Architecture</a></li>
+        <li><a href="#benchmark">Benchmark</a></li>
+        <li><a href="#userstudy">User Study</a></li>
+        <li><a href="#casestudies">Case Studies</a></li>
+        <li><a href="#paper" class="nav-cta">Read Paper</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">Under Review</div>
+          <h1>Your <span class="accent">AI Co-Scientist</span> for Spatial Biology</h1>
+          <p class="phonetic">spatiAlytica: <em>spatial</em> + <em>analytica</em>&ensp;/spay-shuh-<strong>LIT</strong>-ih-kuh/</p>
+          <p>A multi-agent, memory-augmented LLM framework that transforms how biologists explore spatial transcriptomics and proteomics data. Ask questions in natural language, get publication-ready analyses.</p>
+          <div class="hero-actions">
+            <a href="#paper" class="btn btn-primary">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              Read the Paper
+            </a>
+            <a href="https://github.com/arundasan91/spatialytica" class="btn btn-secondary" target="_blank" rel="noopener">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              View on GitHub
+            </a>
+          </div>
+        </div>
+        <div class="hero-figure">
+          <img src="assets/images/fig_1a.png" alt="spatiAlytica GUI showing spatial transcriptomics analysis with Napari integration, spatial plots, analysis outputs, and biological insights" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHY spatiAlytica ==================== -->
+  <section class="why-section" id="why">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">The Problem</span>
+        <h2 class="section-title">Why spatiAlytica?</h2>
+        <p class="section-subtitle">Spatial biology data is rich but notoriously difficult to analyze. Current tools fail biologists in four critical ways.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card fade-in fade-in-delay-1">
+          <div class="why-card-icon">
+            <svg width="24" height="24" fill="none" stroke="#0EA5E9" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <h3>Steep Learning Curve</h3>
+          <p>Our user study confirmed that spatial transcriptomics requires expertise in Scanpy, Squidpy, and domain-specific workflows. Biologists spend weeks learning computational pipelines before producing a single insight.</p>
+        </div>
+        <div class="why-card fade-in fade-in-delay-2">
+          <div class="why-card-icon">
+            <svg width="24" height="24" fill="none" stroke="#0EA5E9" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+          </div>
+          <h3>Viewers, Not Analyzers</h3>
+          <p>Tools like Xenium Explorer let you browse and visualize data, but they are interactive viewers, not analytical platforms. You cannot run spatial statistics, niche analysis, or differential expression from within them.</p>
+        </div>
+        <div class="why-card fade-in fade-in-delay-3">
+          <div class="why-card-icon">
+            <svg width="24" height="24" fill="none" stroke="#0EA5E9" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <h3>Confidently Wrong AI</h3>
+          <p>Our user study revealed that general-purpose LLMs generate code that runs but produces biologically invalid results, such as clustering cells by spatial proximity instead of neighborhood composition, and users cannot tell.</p>
+        </div>
+        <div class="why-card fade-in fade-in-delay-3">
+          <div class="why-card-icon">
+            <svg width="24" height="24" fill="none" stroke="#0EA5E9" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1"/><circle cx="12" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+          </div>
+          <h3>No Interactive Co-Exploration</h3>
+          <p>Existing agentic LLMs for bioinformatics cannot interact with the user through the data. They lack the ability to pan, zoom, annotate, or jointly explore spatial context alongside the biologist in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ARCHITECTURE ==================== -->
+  <section class="architecture-section" id="architecture">
+    <div class="container">
+      <div class="architecture-content">
+        <div class="architecture-figure fade-in">
+          <img src="assets/images/fig_1b.png" alt="spatiAlytica multi-agent architecture with Orchestrator, Data Resolver, Code Writer, Code Debugger, Spatial VQA, and User Response agents" loading="lazy">
+        </div>
+        <div class="fade-in">
+          <span class="section-label">Architecture</span>
+          <h2 class="section-title">Five Specialized Agents, One Intelligent Orchestrator</h2>
+          <p class="section-subtitle">A multi-agent system where each agent handles a distinct analytical responsibility, coordinated by an orchestrator with agentic memory.</p>
+          <ul class="agent-list">
+            <li class="agent-item">
+              <div class="agent-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+              </div>
+              <div>
+                <strong>Data Resolver Agent</strong>
+                <span>Maps natural language to concrete data objects and AnnData structures</span>
+              </div>
+            </li>
+            <li class="agent-item">
+              <div class="agent-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <div>
+                <strong>Code Writer Agent</strong>
+                <span>Generates domain-specific Python code using a hybrid tool repository</span>
+              </div>
+            </li>
+            <li class="agent-item">
+              <div class="agent-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              </div>
+              <div>
+                <strong>Code Debugger Agent</strong>
+                <span>Detects and auto-corrects errors, boosting accuracy by up to 11.2 percentage points</span>
+              </div>
+            </li>
+            <li class="agent-item">
+              <div class="agent-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <div>
+                <strong>Spatial VQA Agent</strong>
+                <span>Spatial reasoning over generated plots and tissue images</span>
+              </div>
+            </li>
+            <li class="agent-item">
+              <div class="agent-icon">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div>
+                <strong>User Response Agent</strong>
+                <span>Formats results with biological context and narrative interpretation</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- EA-IR Workflow -->
+      <div class="workflow-section fade-in" style="margin-top: 4rem;">
+        <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+          <h3 class="section-title">Exploratory Analysis & Interpretive Reasoning Loop</h3>
+          <p class="section-subtitle" style="margin: 0 auto;">Users alternate between exploratory analysis (EA) queries that generate quantitative outputs and interpretive reasoning (IR) queries that synthesize biological meaning, with agentic memory maintaining continuity across both.</p>
+        </div>
+        <div class="figure-display" style="max-width: 900px; margin: 0 auto;">
+          <img src="assets/images/fig_1c.png" alt="EA-IR workflow loop showing how users alternate between exploratory analysis and interpretive reasoning queries with agentic memory" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STATS BANNER ==================== -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number" data-value="82.8" data-suffix="%">0%</div>
+          <div class="stat-label">Single-Turn Accuracy</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-value="420" data-suffix="">0</div>
+          <div class="stat-label">Benchmark QA Pairs</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-value="11" data-suffix="">0</div>
+          <div class="stat-label">Spatial Datasets</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-value="9" data-suffix="">0</div>
+          <div class="stat-label">Study Participants</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-value="2.9" data-suffix="x">0x</div>
+          <div class="stat-label">Faster Analysis</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BENCHMARK ==================== -->
+  <section class="benchmark-section" id="benchmark">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Performance</span>
+        <h2 class="section-title">Rigorous Benchmark Evaluation</h2>
+        <p class="section-subtitle">Evaluated on 222 single-turn and 198 multi-turn questions spanning 11 spatial biology datasets and 10 task categories. spatiAlytica consistently outperforms BioMANIA across all model configurations.</p>
+      </div>
+
+      <div class="benchmark-highlights fade-in">
+        <div class="benchmark-highlight">
+          <div class="value">82.8%</div>
+          <div class="label">Best single-turn accuracy (GPT-5.2)</div>
+        </div>
+        <div class="benchmark-highlight">
+          <div class="value">62.7%</div>
+          <div class="label">Multi-turn cascading accuracy</div>
+        </div>
+        <div class="benchmark-highlight">
+          <div class="value">85.9%</div>
+          <div class="label">Image QA accuracy (7,350 pairs)</div>
+        </div>
+      </div>
+
+      <div class="benchmark-panels fade-in">
+        <div class="panel-grid-2">
+          <div class="figure-display">
+            <img src="assets/images/fig_2a.png" alt="Single-turn accuracy: spatiAlytica vs BioMANIA across four LLM configurations" loading="lazy">
+            <p class="figure-caption"><strong>A: Single-Turn Accuracy.</strong> spatiAlytica outperforms BioMANIA on every LLM backend, reaching 82.8% with GPT-5.2 vs BioMANIA's 39.6%.</p>
+          </div>
+          <div class="figure-display">
+            <img src="assets/images/fig_2b.png" alt="Multi-turn and teacher-forcing accuracy across model configurations" loading="lazy">
+            <p class="figure-caption"><strong>B: Multi-Turn QA.</strong> Cascading (MT) and teacher-forcing (TF) accuracy across 198 questions. GPT-5.2 shows the largest MT-to-TF recovery (+5.2 pp).</p>
+          </div>
+        </div>
+        <div class="panel-grid-2">
+          <div class="figure-display">
+            <img src="assets/images/fig_2c.png" alt="Ablation study: impact of removing error correction and agentic memory" loading="lazy">
+            <p class="figure-caption"><strong>C: Ablation Study.</strong> Error correction recovers up to 11.2 pp in single-turn; agentic memory contributes 7.4 pp for GPT-5.2 in teacher-forcing mode.</p>
+          </div>
+          <div class="figure-display">
+            <img src="assets/images/fig_2d.png" alt="Image QA accuracy across 7,350 question-answer pairs" loading="lazy">
+            <p class="figure-caption"><strong>D: Image QA.</strong> Accuracy across 7,350 QA pairs. Non-empty accuracy exceeds 84% for all configurations; low raw accuracy for Mid-tier driven by empty responses.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== USER STUDY ==================== -->
+  <section class="userstudy-section" id="userstudy">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Human Evaluation</span>
+        <h2 class="section-title">Validated by Real Biologists</h2>
+        <p class="section-subtitle">9 participants with diverse backgrounds (biologists, computational biologists, computer scientists) compared spatiAlytica against ChatGPT + Jupyter on a real Kaposi sarcoma Xenium dataset.</p>
+      </div>
+
+      <div class="userstudy-findings fade-in">
+        <div class="finding-card">
+          <div class="finding-metric">Task Difficulty</div>
+          <div class="finding-value">p = 0.008</div>
+          <div class="finding-desc">Participants rated spatiAlytica significantly easier than ChatGPT + Jupyter for complex spatial tasks</div>
+        </div>
+        <div class="finding-card">
+          <div class="finding-metric">Analytical Insight</div>
+          <div class="finding-value">p = 0.004</div>
+          <div class="finding-desc">spatiAlytica enabled deeper, more nuanced biological interpretations across all expertise levels</div>
+        </div>
+        <div class="finding-card">
+          <div class="finding-metric">Methodological Correctness</div>
+          <div class="finding-value">p = 0.016</div>
+          <div class="finding-desc">Participants produced methodologically sound analyses with spatiAlytica, while ChatGPT generated confidently wrong outputs</div>
+        </div>
+      </div>
+
+      <!-- User study figure panels -->
+      <div class="benchmark-panels fade-in">
+        <div class="panel-grid-3">
+          <div class="figure-display">
+            <img src="assets/images/fig_2e.png" alt="Tasks with correct methodology: Baseline vs spatiAlytica showing Wilcoxon p=0.016" loading="lazy">
+            <p class="figure-caption"><strong>E: Methodological Correctness.</strong> All 9 participants improved or maintained correctness. Biology participants showed the largest gains (1 to 5 out of 5).</p>
+          </div>
+          <div class="figure-display">
+            <img src="assets/images/fig_2f.png" alt="Task 2 completion time showing 2.9x median fold-change improvement" loading="lazy">
+            <p class="figure-caption"><strong>F: Time Efficiency.</strong> 2.9x median fold-change improvement in task completion time. P1, P5, P9 failed the baseline task entirely.</p>
+          </div>
+          <div class="figure-display">
+            <img src="assets/images/fig_2g.png" alt="Likert-scale survey results across 10 dimensions favoring spatiAlytica" loading="lazy">
+            <p class="figure-caption"><strong>G: Survey Ratings.</strong> spatiAlytica favored on all 10 Likert dimensions. Insight (p<sub>adj</sub>=0.039) and difficulty (p<sub>adj</sub>=0.039) significant after correction.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout fade-in">
+        <p>"General-purpose LLMs frequently produced code that ran without errors but generated biologically meaningless results. For instance, one participant's ChatGPT-guided analysis clustered cells by spatial proximity rather than neighborhood composition, a subtle but critical methodological error that would mislead downstream interpretation."</p>
+        <cite>From the manuscript's User Study findings</cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CASE STUDIES ==================== -->
+  <section class="casestudies-section" id="casestudies">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-label">Real-World Applications</span>
+        <h2 class="section-title">Case Studies Across Three Cancer Types</h2>
+        <p class="section-subtitle">Four case studies spanning Kaposi sarcoma, ovarian cancer, and colorectal cancer demonstrate spatiAlytica guiding biologists through multi-step analytical workflows on real clinical datasets.</p>
+      </div>
+
+      <div class="case-tabs fade-in">
+        <button class="case-tab active" data-case="case-ks1">KS: Cell Types & Infection</button>
+        <button class="case-tab" data-case="case-ks2">KS: Niches & T-Cell Dysfunction</button>
+        <button class="case-tab" data-case="case-hgsoc">Ovarian Cancer (Visium)</button>
+        <button class="case-tab" data-case="case-crc">Colorectal Cancer (CODEX)</button>
+      </div>
+
+      <!-- Case 1: KS - Cell Types & Infection -->
+      <div class="case-panel active" id="case-ks1">
+        <div class="case-content fade-in">
+          <div class="case-info">
+            <span class="case-tech">10x Xenium</span>
+            <h3>Cell-Type Architecture and Viral Tropism in Kaposi Sarcoma</h3>
+            <p>spatiAlytica guided exploratory and interpretive analysis of KS tissue microarrays across four disease stages (control, patch, plaque, nodular), revealing stage-dependent shifts in cell composition and KSHV infection patterns.</p>
+            <ul class="case-keyfindings">
+              <li>Mapped cell-type composition changes across four KS stages showing progressive stromal and tumor compartment expansion</li>
+              <li>Visualized spatial reorganization from keratinocyte-dominated control tissue to tumor-dominated nodular architecture</li>
+              <li>Quantified KSHV infection burden across cell types and stages, revealing progression from tumor-restricted to widespread infection</li>
+              <li>Identified bystander infection of immune and stromal cells in advanced nodular disease through non-tumor cell analysis</li>
+            </ul>
+          </div>
+          <div class="case-figure">
+            <img src="assets/images/figure_3.png" alt="KS case study 1: cell-type composition across disease stages, spatial visualization of cell types, and infection burden quantification" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 2: KS - Niches & T-Cell Dysfunction -->
+      <div class="case-panel" id="case-ks2">
+        <div class="case-content fade-in">
+          <div class="case-info">
+            <span class="case-tech">10x Xenium</span>
+            <h3>Niche Remodeling and CD8 T-Cell Dysfunction in KS Progression</h3>
+            <p>Continuing the KS analysis, spatiAlytica performed neighborhood-based niche analysis and tracked immune cell dynamics, uncovering progressive T-cell functional impairment during disease progression.</p>
+            <ul class="case-keyfindings">
+              <li>Identified 10 spatial niches with distinct cellular compositions using automated 30-cell neighborhood analysis</li>
+              <li>Revealed systematic microenvironmental remodeling from keratinocyte-rich to tumor- and stroma-dominated niches</li>
+              <li>Discovered non-monotonic CD8 T-cell trajectory with peak abundance in patch lesions followed by progressive decline</li>
+              <li>Differential expression analysis revealed stage-dependent transcriptional programs supporting a model of progressive T-cell functional impairment</li>
+            </ul>
+          </div>
+          <div class="case-figure">
+            <img src="assets/images/figure_4.png" alt="KS case study 2: niche analysis, immune cell dynamics, and CD8 T-cell functional trajectory across disease stages" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 3: Ovarian Cancer -->
+      <div class="case-panel" id="case-hgsoc">
+        <div class="case-content fade-in">
+          <div class="case-info">
+            <span class="case-tech">10x Visium</span>
+            <h3>CAF Remodeling in High-Grade Serous Ovarian Cancer</h3>
+            <p>Analyzed Visium-profiled HGSOC samples pre- and post-chemotherapy to characterize cancer-associated fibroblast (CAF) remodeling and immune compartmentalization in the tumor microenvironment.</p>
+            <ul class="case-keyfindings">
+              <li>Characterized ANTXR1+ CAF-S1 enriched spots across treatment conditions with spatial segregation analysis</li>
+              <li>Quantified spatial segregation between ANTXR1+ CAF-S1 and CD8-enriched regions using permutation-based Z-scores</li>
+              <li>Identified chemotherapy-associated stromal remodeling with increased spatial separation post-treatment</li>
+              <li>Differential expression revealed downregulation of ECM genes and upregulation of immune activation genes post-treatment</li>
+            </ul>
+          </div>
+          <div class="case-figure">
+            <img src="assets/images/figure_5.png" alt="HGSOC ovarian cancer case study showing CAF-S1 enrichment, spatial segregation analysis, and treatment-associated remodeling" loading="lazy">
+          </div>
+        </div>
+      </div>
+
+      <!-- Case 4: Colorectal Cancer -->
+      <div class="case-panel" id="case-crc">
+        <div class="case-content fade-in">
+          <div class="case-info">
+            <span class="case-tech">CODEX</span>
+            <h3>Niche-Specific Immune Organization in Colorectal Cancer</h3>
+            <p>Applied spatiAlytica to CODEX-profiled colorectal cancer tissue to compare immune organization between diffuse inflammatory (DII) and Crohn's-like reaction (CLR) subtypes, linking spatial states to patient survival.</p>
+            <ul class="case-keyfindings">
+              <li>Identified CLR as B-cell-enriched (TLS-like) and DII as granulocyte/macrophage-enriched, consistent with established immunophenotyping</li>
+              <li>Discovered CD4+ T cells as the strongest discriminator between granulocyte-enriched niches (AUC=0.52, FDR=0.01)</li>
+              <li>Characterized PD-1+ CD4+ T cell functional states using checkpoint analysis (LAG-3, ICOS, VISTA)</li>
+              <li>Stratified DII patients by PD-1+ CD4+ T cell density with Kaplan-Meier survival analysis (log-rank p=0.005)</li>
+            </ul>
+          </div>
+          <div class="case-figure">
+            <img src="assets/images/figure_6.png" alt="Colorectal cancer case study showing CLR vs DII immune subtypes, niche analysis, checkpoint characterization, and survival stratification" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PAPER ==================== -->
+  <section class="paper-section" id="paper">
+    <div class="container">
+      <div class="fade-in">
+        <div class="paper-card">
+          <div class="paper-icon">
+            <svg width="28" height="28" fill="none" stroke="#0EA5E9" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <h3>spatiAlytica: A Multi-Agent Co-Scientist for Interactive Spatial Biology Analysis</h3>
+          <p class="paper-meta">Arun Das et al.</p>
+          <div class="paper-status">
+            <svg width="12" height="12" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+            Under Review
+          </div>
+          <div class="paper-actions">
+            <a href="assets/paper/spatialytica_preprint.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download Preprint
+            </a>
+            <a href="https://github.com/arundasan91/spatialytica" class="btn btn-secondary" target="_blank" rel="noopener">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              Source Code
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">spati<span class="highlight">Al</span>ytica</div>
+        <ul class="footer-links">
+          <li><a href="#architecture">Architecture</a></li>
+          <li><a href="#benchmark">Benchmark</a></li>
+          <li><a href="#casestudies">Case Studies</a></li>
+          <li><a href="#paper">Paper</a></li>
+          <li><a href="https://github.com/arundasan91/spatialytica" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 spatiAlytica. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
