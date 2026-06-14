@@ -77,17 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // --- Request preprint toggle ---
-  const preprintBtn = document.getElementById('request-preprint-btn');
-  const preprintContact = document.getElementById('preprint-contact');
-  if (preprintBtn && preprintContact) {
-    preprintBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const visible = preprintContact.style.display !== 'none';
-      preprintContact.style.display = visible ? 'none' : 'block';
-    });
-  }
-
   // --- Stat counter animation ---
   const statNumbers = document.querySelectorAll('.stat-number');
   const statsObserver = new IntersectionObserver((entries) => {
